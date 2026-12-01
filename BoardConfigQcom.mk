@@ -473,10 +473,10 @@ ifeq ($(BOARD_SUPPORTS_OPENSOURCE_STHAL),true)
 endif
 
 # Add thermal HAL to PRODUCT_SOONG_NAMESPACES
-ifneq ($(filter $(UM_6_6_FAMILY),$(TARGET_BOARD_PLATFORM)),)
-    PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/thermal
-else
+ifneq ($(filter $(LEGACY_UM_PLATFORMS),$(TARGET_BOARD_PLATFORM)),)
     PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/thermal-legacy-um
+else
+    PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/thermal
 endif
 
 # Add wlan to PRODUCT_SOONG_NAMESPACES
